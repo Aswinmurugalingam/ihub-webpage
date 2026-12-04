@@ -184,7 +184,7 @@ export const WHY_US = [
 
 // ─── CONTACT ───
 export const CONTACT_ITEMS = [
-  { icon: '📍', label: 'Store Location', value: 'Karthikaivadali', href: 'https://google.com/maps?q=8.147980690002441,77.41068267822266&z=17&hl=en', external: true },
+  { icon: '📍', label: 'Store Location', value: 'iHub Nagercoil, Chettikulam Junction, Near Poorvika, Nagercoil - 629002, Tamil Nadu', href: 'https://maps.app.goo.gl/4cqL2sCLUhfKqpBK9', mapEmbed: 'https://www.google.com/maps?q=Chettikulam%20Junction%2C%20Nagercoil%2C%20Tamil%20Nadu%2C%20India&z=17&hl=en&output=embed', external: true },
   { icon: '📞', label: 'Call Us', value: '+91 90257 90266', href: 'tel:+919025790266', external: false },
   { icon: '💬', label: 'WhatsApp', value: '+91 90257 90266', href: 'https://wa.me/919025790266?text=Hi%2C%20I%20need%20a%20repair%20quote', external: true },
   { icon: '📧', label: 'Email', value: 'ihubnagercoil@gmail.com', href: 'mailto:ihubnagercoil@gmail.com', external: false },

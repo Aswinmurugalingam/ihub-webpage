@@ -11,7 +11,7 @@ const META = {
   '/pickup-delivery': ['Free Device Pickup & Delivery in Nagercoil | iHub', 'Schedule free doorstep pickup and return delivery for eligible phones, MacBooks, Windows laptops and tablets in Nagercoil service areas.'],
   '/sell-phone': ['Sell Your Used Phone in Nagercoil | iHub', 'Sell your used iPhone or Android phone to iHub Nagercoil. Submit your phone details and photos to request an offer and arrange eligible pickup after confirmation.'],
   '/about': ['About iHub Device Repair | Nagercoil', 'Learn about iHub device repair, our repair process, diagnostics, quality checks and customer-first service standards.'],
-  '/contact': ['Contact iHub Nagercoil | Device Repair', 'Contact iHub Nagercoil for device repair, quotes, directions, WhatsApp support, pickup and delivery enquiries.'],
+  '/contact': ['Contact iHub Nagercoil | Device Repair', 'Visit iHub near Poorvika, Chettikulam Junction, Nagercoil for device repair, quotes, directions, WhatsApp support and pickup enquiries.'],
   '/privacy': ['Privacy Policy | iHub Nagercoil', 'Read how iHub handles website enquiries, booking information and repair-related customer information.'],
   '/repair-policy': ['Repair & Warranty Policy | iHub Nagercoil', 'Read iHub repair estimates, warranty, data, pickup, delivery and device collection terms.'],
 };

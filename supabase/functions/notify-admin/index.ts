@@ -252,7 +252,7 @@ function emailFrame({
           ${body}
         </div>
         <div style="padding:18px 28px;border-top:1px solid #2d1f16;background:#0c0a09;color:#7f7770;font-size:11px;line-height:1.65;">
-          iHub Nagercoil · Karthikaivadali<br>
+          iHub Nagercoil · Chettikulam Junction, Near Poorvika, Nagercoil - 629002, Tamil Nadu<br>
           ${escapeHtml(footer)}
         </div>
       </div>

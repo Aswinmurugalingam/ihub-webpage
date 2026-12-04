@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import Icon from './Icon';
 import styles from './LocationPicker.module.css';
 
-const DEFAULT_CENTER = { lat: 8.147980690002441, lng: 77.41068267822266 };
+// Chettikulam Junction area center only; not the confirmed shop pin.
+const DEFAULT_CENTER = { lat: 8.17483, lng: 77.4317 };
 const LEAFLET_VERSION = '1.9.4';
 const LEAFLET_JS = `https://unpkg.com/leaflet@${LEAFLET_VERSION}/dist/leaflet.js`;
 const LEAFLET_CSS = `https://unpkg.com/leaflet@${LEAFLET_VERSION}/dist/leaflet.css`;
@@ -144,7 +145,7 @@ export default function LocationPicker({ value = '', onChange, label = 'Pickup l
             if (!cancelled) setMessage('Current location found. Drag the red pin if needed.');
           } catch (error) {
             initial = DEFAULT_CENTER;
-            if (!cancelled) setMessage(error.message || 'Drag the red pin to your pickup location.');
+            if (!cancelled) setMessage('Current location unavailable. The map starts near Chettikulam Junction; drag the red pin to your actual pickup location.');
           }
         } else if (!cancelled) {
           setMessage('Drag the red pin if you want to adjust the selected location.');

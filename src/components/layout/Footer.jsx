@@ -14,7 +14,7 @@ const TRUST_ITEMS = [
 export default function Footer(){
   const location=CONTACT_ITEMS.find(i=>i.label==='Store Location');
   const phone=CONTACT_ITEMS.find(i=>i.label==='Call Us');
-  const mapSrc='https://www.google.com/maps?q=8.147980690002441,77.41068267822266&z=17&hl=en&output=embed';
+  const mapSrc=location.mapEmbed;
 
   return <footer className={styles.footer}>
     <div className="container">
@@ -53,9 +53,9 @@ export default function Footer(){
         </div>
 
         <div className={styles.mapCol}>
-          <div className={styles.colTitle}>Find Us</div>
+          <div className={styles.colTitle}>Find Us · Area Map</div>
           <div className={styles.mapBox}>
-            <iframe title="iHub Nagercoil shop location on Google Maps" src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>
+            <iframe title="Chettikulam Junction area map; use Get Directions for the supplied shop location" src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>
             <a href={location.href} target="_blank" rel="noopener noreferrer" className={styles.mapPin}><Icon name="pin" size={16}/>Get Directions</a>
           </div>
         </div>
