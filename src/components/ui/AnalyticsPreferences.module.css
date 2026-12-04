@@ -1,0 +1,28 @@
+/* Separate, non-blocking consent panel; does not alter the footer or forms. */
+.panel {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: min(390px, calc(100% - 32px));
+  z-index: 400;
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+  border-radius: 16px;
+  border: 1px solid var(--border2);
+  padding: 20px;
+  background: #1c1712;
+  color: var(--fg);
+  box-shadow: 0 16px 44px rgba(0,0,0,.4);
+}
+.eyebrow { color: var(--brand2); font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.panel h2 { margin: 9px 0; font-family: var(--font-body); font-size: 1.1rem; font-weight: 700; text-transform: none; line-height: 1.3; }
+.panel p { margin: 7px 0; font-size: .82rem; line-height: 1.6; color: var(--fg2); }
+.panel .current { font-size: .76rem; color: var(--fg); }
+.policy { color: var(--brand2); font-size: .78rem; text-decoration: underline; display: inline-block; padding: 6px 0; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+.actions button { padding: 10px 8px; min-height: 44px; border: 1px solid var(--border2); border-radius: 9px; background: #302418; color: var(--fg); font-size: .82rem; font-weight: 700; }
+.actions button:hover { border-color: var(--brand2); background: #3c2b1b; }
+.actions button:focus-visible, .policy:focus-visible { outline: 2px solid var(--brand2); outline-offset: 2px; }
+@media(max-width:768px) {
+  .panel { left: max(12px, env(safe-area-inset-left)); bottom: calc(84px + env(safe-area-inset-bottom)); width: min(390px, calc(100% - 24px)); padding: 16px; max-height: calc(100vh - 170px); max-height: calc(100dvh - 170px); }
+}

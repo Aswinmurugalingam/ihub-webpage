@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { setAnalyticsPage } from '../../services/analytics';
 
 const SITE_ORIGIN = 'https://www.ihubngl.com';
 const SOCIAL_IMAGE = `${SITE_ORIGIN}/ihub-social-preview.jpg`;
@@ -62,6 +63,8 @@ export default function SeoManager() {
       canonical?.remove();
       document.querySelector('meta[property="og:url"]')?.remove();
     }
+    // Redirect-only routes are measured after the router reaches their destination.
+    if (path === basePath) setAnalyticsPage(known ? basePath : '/404', title);
   }, [location.pathname]);
   return null;
 }

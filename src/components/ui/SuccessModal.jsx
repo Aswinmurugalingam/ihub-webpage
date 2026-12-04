@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Icon from './Icon';
+import { trackSuccessfulRequest } from '../../services/analytics';
 import styles from './SuccessModal.module.css';
 
 export default function SuccessModal({
@@ -17,6 +18,16 @@ export default function SuccessModal({
   const okRef = useRef(null);
   const previousFocusRef = useRef(null);
   const reduceMotion = useReducedMotion();
+  const analyticsReported = useRef(false);
+
+  // Runs only after a successful form submission opens this dialog.
+  // A per-opening guard prevents duplicates from StrictMode or re-renders.
+  useEffect(() => {
+    if (!open) { analyticsReported.current = false; return; }
+    if (analyticsReported.current) return;
+    analyticsReported.current = true;
+    trackSuccessfulRequest(eyebrow);
+  }, [open, eyebrow]);
 
   useEffect(() => {
     if (!open) return undefined;

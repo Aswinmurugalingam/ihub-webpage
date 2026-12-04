@@ -7,6 +7,7 @@ import Footer from './components/layout/Footer';
 import SplashScreen from './components/ui/SplashScreen';
 import PageLoader from './components/ui/PageLoader';
 import SeoManager from './components/ui/SeoManager';
+import AnalyticsPreferences from './components/ui/AnalyticsPreferences';
 import { ProgressBar, WaFab } from './components/ui/Widgets';
 import { MobileStickyBar } from './components/sections/Sections';
 
@@ -99,6 +100,7 @@ function SiteShell() {
     <Footer />
     <WaFab />
     <MobileStickyBar />
+    <AnalyticsPreferences />
   </>;
 }
 
