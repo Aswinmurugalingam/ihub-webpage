@@ -1,0 +1,59 @@
+/* Scoped to the new repair guide pages and their directory. No changes to existing cards, footer, forms or animation styles. */
+.ihub-seo-article{max-width:1360px;margin:0 auto;padding:clamp(25px,4vw,56px) clamp(16px,4vw,48px) 64px;color:var(--fg)}
+.ihub-seo-static-main{padding-top:var(--nav-h,68px)}
+.ihub-seo-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.79rem;line-height:1.6;color:var(--fg2);margin:0 0 22px}
+.ihub-seo-crumbs a:hover,.ihub-seo-textlink:hover{color:var(--brand2)}
+.ihub-seo-crumbs [aria-current]{color:var(--brand2)}
+.ihub-seo-hero{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.75fr);gap:clamp(18px,4vw,54px);align-items:center;padding:clamp(22px,4vw,48px);border:1px solid var(--border2);border-radius:22px;background:radial-gradient(ellipse at 90% 0%,rgba(245,130,32,.13),transparent 65%),var(--bg2)}
+.ihub-seo-article h1{font-size:clamp(2rem,4.3vw,4.15rem);line-height:1.05;letter-spacing:-.035em;margin:16px 0 18px;overflow-wrap:anywhere}
+.ihub-seo-lead,.ihub-seo-article p,.ihub-seo-directory p{line-height:1.75;color:var(--fg2);font-size:clamp(.88rem,1.1vw,1rem);overflow-wrap:anywhere}
+.ihub-seo-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 10px}
+.ihub-seo-article .ihub-seo-small{font-size:.77rem;margin-top:12px;color:var(--fg2)}
+.ihub-seo-article .btn-primary,.ihub-seo-article .btn-secondary{white-space:normal;text-align:center;line-height:1.4;min-height:44px;max-width:100%}
+.ihub-seo-local,.ihub-seo-next{padding:clamp(18px,2.6vw,28px);border-radius:16px;border:1px solid var(--border);background:rgba(14,12,10,.66);min-width:0}
+.ihub-seo-local h2,.ihub-seo-next h2{font-family:var(--font-body);font-size:1.22rem;line-height:1.25;text-transform:none;margin:10px 0 15px}
+.ihub-seo-local p{margin:9px 0;font-size:.88rem}
+.ihub-seo-phone{display:block;font-weight:700;font-size:1.16rem;color:var(--fg);margin:15px 0 9px}
+.ihub-seo-kicker{display:block;font-family:var(--font-mono);font-size:.68rem;color:var(--brand2);font-weight:700;letter-spacing:.09em;line-height:1.4;text-transform:uppercase}
+.ihub-seo-textlink{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;color:var(--brand);line-height:1.5;margin-top:12px;text-decoration:underline;text-underline-offset:3px}
+.ihub-seo-section{padding-top:clamp(30px,4vw,52px);min-width:0}
+.ihub-seo-section>h2,.ihub-seo-directory h2{font-size:clamp(1.5rem,2.5vw,2.25rem);line-height:1.15;margin:9px 0 20px;overflow-wrap:anywhere}
+.ihub-seo-symptoms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ihub-seo-symptom,.ihub-seo-guide{border:1px solid var(--border);background:var(--bg2);border-radius:14px;padding:20px;min-width:0}
+.ihub-seo-number{font-family:var(--font-mono);font-size:.75rem;color:var(--brand2);font-weight:700}
+.ihub-seo-article h3{font-family:var(--font-body);text-transform:none;font-size:1.04rem;line-height:1.35;letter-spacing:0;margin:9px 0}
+.ihub-seo-symptom p{font-size:.88rem}
+.ihub-seo-body-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.75fr);gap:clamp(20px,4vw,48px);align-items:start}
+.ihub-seo-copy>div{padding:0 0 19px;margin:0 0 20px;border-bottom:1px solid var(--border)}
+.ihub-seo-copy>div:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.ihub-seo-copy h3{margin-top:0}
+.ihub-seo-next{margin-top:clamp(30px,4vw,52px);background:var(--bg2)}
+.ihub-seo-next ol{padding-left:1.2rem;margin:12px 0 20px;color:var(--fg2);font-size:.88rem;line-height:1.6}
+.ihub-seo-next li{padding-left:5px;margin:0 0 10px}
+.ihub-seo-next li::marker{color:var(--brand2);font-weight:700}
+.ihub-seo-next .btn-primary,.ihub-seo-next .ihub-seo-textlink{display:flex;width:fit-content}
+.ihub-seo-faq{display:grid;gap:8px}
+.ihub-seo-faq details{border:1px solid var(--border);border-radius:12px;background:var(--bg2);overflow:hidden}
+.ihub-seo-faq summary{padding:17px 20px;font-size:.92rem;font-weight:650;line-height:1.45;list-style:none;display:flex;gap:12px;justify-content:space-between;align-items:center}
+.ihub-seo-faq summary::-webkit-details-marker{display:none}
+.ihub-seo-faq summary::after{content:'+';color:var(--brand2);font-family:var(--font-mono);font-size:1.05rem}
+.ihub-seo-faq details[open] summary::after{content:'−'}
+.ihub-seo-faq details p{border-top:1px solid var(--border);padding:16px 20px;font-size:.88rem}
+.ihub-seo-related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ihub-seo-related a{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:15px 18px;font-weight:600;font-size:.9rem;line-height:1.4;overflow-wrap:anywhere}
+.ihub-seo-related a span{color:var(--brand2);flex:none}
+.ihub-seo-related a:hover,.ihub-seo-guide:hover{border-color:var(--brand2);background:var(--bg3)}
+.ihub-seo-end{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--border2);margin-top:clamp(30px,4vw,50px);padding-top:24px}
+.ihub-seo-end h2{font-family:var(--font-body);text-transform:none;font-size:1.14rem;line-height:1.35;margin-bottom:6px}
+.ihub-seo-article a:focus-visible,.ihub-seo-article summary:focus-visible,.ihub-seo-guide:focus-visible{outline:2px solid var(--brand2);outline-offset:3px}
+.ihub-seo-directory{padding:clamp(30px,4vw,56px) 0}
+.ihub-seo-directory h2{margin-bottom:10px;margin-top:14px}
+.ihub-seo-directory>div>p{max-width:760px;margin-bottom:22px}
+.ihub-seo-directory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ihub-seo-guide{display:flex;flex-direction:column;align-items:flex-start;gap:10px;transition:border-color .15s,background .15s}
+.ihub-seo-guide strong{font-size:1rem;line-height:1.35;overflow-wrap:anywhere}
+.ihub-seo-guide-link{display:flex;gap:10px;align-items:center;color:var(--brand2);font-size:.8rem;margin-top:auto;line-height:1.4}
+@media(max-width:1000px){.ihub-seo-directory-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.ihub-seo-hero,.ihub-seo-body-grid{grid-template-columns:1fr}.ihub-seo-symptoms{grid-template-columns:1fr}.ihub-seo-next{margin-top:0}.ihub-seo-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ihub-seo-end{flex-direction:column;align-items:flex-start}}
+@media(max-width:420px){.ihub-seo-hero{padding:20px 16px;border-radius:15px}.ihub-seo-actions{display:grid;grid-template-columns:1fr}.ihub-seo-related,.ihub-seo-directory-grid{grid-template-columns:1fr}.ihub-seo-guide{padding:17px}}
+@media(prefers-reduced-motion:reduce){.ihub-seo-guide{transition:none}}

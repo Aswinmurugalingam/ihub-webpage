@@ -2,10 +2,12 @@
 // A document which has ever displayed a customer form must never load Clarity.
 // Once the tag is requested, the next protected route requires a fresh document.
 // Consent denial alone is not sufficient to stop cookieless Clarity collection.
+import { SERVICE_PATHS } from '../data/serviceSeo.js';
+
 export const CLARITY_PROJECT_ID = 'znt76xpbhm';
 export const CLARITY_SCRIPT_ID = 'ihub-clarity';
 const HOSTS = new Set(['www.ihubngl.com', 'ihubngl.com']);
-const PUBLIC_PAGES = new Set(['/', '/services', '/pricing', '/about', '/privacy', '/repair-policy']);
+const PUBLIC_PAGES = new Set(['/', '/services', '/pricing', '/about', '/privacy', '/repair-policy', ...SERVICE_PATHS]);
 const GRANTED = { ad_Storage: 'denied', analytics_Storage: 'granted' };
 const DENIED = { ad_Storage: 'denied', analytics_Storage: 'denied' };
 

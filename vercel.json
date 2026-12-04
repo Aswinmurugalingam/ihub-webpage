@@ -1,15 +1,74 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/mobile-repair-nagercoil",
+      "destination": "/mobile-repair-nagercoil.html"
+    },
+    {
+      "source": "/iphone-repair-nagercoil",
+      "destination": "/iphone-repair-nagercoil.html"
+    },
+    {
+      "source": "/samsung-repair-nagercoil",
+      "destination": "/samsung-repair-nagercoil.html"
+    },
+    {
+      "source": "/laptop-repair-nagercoil",
+      "destination": "/laptop-repair-nagercoil.html"
+    },
+    {
+      "source": "/macbook-repair-nagercoil",
+      "destination": "/macbook-repair-nagercoil.html"
+    },
+    {
+      "source": "/screen-replacement-nagercoil",
+      "destination": "/screen-replacement-nagercoil.html"
+    },
+    {
+      "source": "/battery-replacement-nagercoil",
+      "destination": "/battery-replacement-nagercoil.html"
+    },
+    {
+      "source": "/chip-level-repair-nagercoil",
+      "destination": "/chip-level-repair-nagercoil.html"
+    },
+    {
+      "source": "/water-damage-repair-nagercoil",
+      "destination": "/water-damage-repair-nagercoil.html"
+    },
+    {
+      "source": "/data-recovery-nagercoil",
+      "destination": "/data-recovery-nagercoil.html"
+    },
+    {
+      "source": "/tablet-repair-nagercoil",
+      "destination": "/tablet-repair-nagercoil.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(self)" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(self)"
+        }
       ]
     }
   ]

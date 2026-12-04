@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ServicesGrid from '../components/sections/ServicesGrid';
+import ServiceGuides from '../components/sections/ServiceGuides';
 import { CtaBanner } from '../components/sections/Sections';
 import ScrollReveal from '../components/ui/ScrollReveal';
 import Icon from '../components/ui/Icon';
@@ -112,5 +113,6 @@ export default function Services(){return <>
   </section>
 
   <section className={styles.serviceListSec}><div className="container"><ScrollReveal><div className="section-header"><span className="tag">Choose a category</span><h2 style={{marginTop:14}}>Explore the <span className="brand-text">repair lab</span></h2><p>Tap any service card to open its complete repair details here. No separate service page is required.</p></div></ScrollReveal><ServicesGrid/></div></section>
+  <ServiceGuides/>
   <section className={styles.ctaSec}><div className="container"><CtaBanner title={<>Need your phone collected? <span className="brand-text">We come to you.</span></>} sub="Free pickup and return delivery is available for eligible phones, MacBooks, Windows laptops and tablets in supported Nagercoil areas." btn1Text="Schedule Free Pickup" btn1Link="/pickup-delivery#book-repair" btn2Text="WhatsApp iHub" btn2Link="https://wa.me/919025790266?text=Hi%2C%20I%20need%20help%20choosing%20a%20repair%20service"/></div></section>
 </>}

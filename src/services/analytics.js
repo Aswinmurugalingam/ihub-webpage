@@ -1,5 +1,6 @@
 // Optional, production-only GA4. No form values, request IDs or uploaded files.
 import { denyClarityConsent } from './clarity.js';
+import { SERVICE_PATHS } from '../data/serviceSeo.js';
 export const MEASUREMENT_ID = 'G-JDEMTRZS9X';
 // The v1 allow choice covered GA4 only, not session recordings.
 // Require fresh consent for both tools; preserve previous declines.
@@ -9,7 +10,7 @@ export const ANALYTICS_CHOICE_EVENT = 'ihub:analytics-choice-changed';
 export const PREFERENCES_EVENT = 'ihub:open-analytics-preferences';
 const SITE = 'https://www.ihubngl.com';
 const HOSTS = new Set(['www.ihubngl.com', 'ihubngl.com']);
-const PAGES = new Set(['/', '/services', '/pricing', '/pickup-delivery', '/sell-phone', '/about', '/contact', '/privacy', '/repair-policy', '/404']);
+const PAGES = new Set(['/', '/services', '/pricing', '/pickup-delivery', '/sell-phone', '/about', '/contact', '/privacy', '/repair-policy', '/404', ...SERVICE_PATHS]);
 const SUCCESS_EVENTS = Object.freeze({
   'Pickup request received': 'pickup_request_success',
   'Repair booking received': 'repair_booking_success',

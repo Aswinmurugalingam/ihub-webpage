@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { setAnalyticsPage } from '../../services/analytics';
+import { SERVICE_META } from '../../data/serviceSeo.js';
 
 const SITE_ORIGIN = 'https://www.ihubngl.com';
 const SOCIAL_IMAGE = `${SITE_ORIGIN}/ihub-social-preview.jpg`;
 
 const META = {
+  ...SERVICE_META,
   '/': ['Mobile Phone & Laptop Repair in Nagercoil | iHub', 'Professional iPhone, Android, MacBook, Windows laptop and tablet repair in Nagercoil with free pickup and delivery in eligible areas.'],
   '/services': ['Device Repair Services in Nagercoil | iHub', 'Explore iPhone, Android, laptop, tablet, water-damage, chip-level and data-recovery services from iHub Nagercoil.'],
   '/pricing': ['Repair Pricing in Nagercoil | iHub', 'View indicative repair pricing and request a diagnosis before approving any repair.'],

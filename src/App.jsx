@@ -11,6 +11,8 @@ import AnalyticsPreferences from './components/ui/AnalyticsPreferences';
 import ClarityBoundary from './components/ui/ClarityBoundary';
 import { ProgressBar, WaFab } from './components/ui/Widgets';
 import { MobileStickyBar } from './components/sections/Sections';
+import { SERVICE_PATHS } from './data/serviceSeo.js';
+import './styles/serviceSeo.css';
 
 const Home           = lazy(() => import('./pages/Home'));
 const Services       = lazy(() => import('./pages/Services'));
@@ -21,6 +23,7 @@ const PickupDelivery = lazy(() => import('./pages/PickupDelivery'));
 const SellPhone      = lazy(() => import('./pages/SellPhone'));
 const Policy         = lazy(() => import('./pages/Policy'));
 const NotFound       = lazy(() => import('./pages/NotFound'));
+const ServiceSeoPage = lazy(() => import('./pages/ServiceSeoPage'));
 
 const SPLASH_SESSION_KEY = 'ihub:splash-seen:v1';
 
@@ -84,6 +87,7 @@ function AnimatedRoutes() {
             <Route path="/sell-phone" element={<SellPhone />} />
             <Route path="/privacy" element={<Policy />} />
             <Route path="/repair-policy" element={<Policy />} />
+            {SERVICE_PATHS.map(path => <Route key={path} path={path} element={<ServiceSeoPage />} />)}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
