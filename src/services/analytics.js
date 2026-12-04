@@ -1,6 +1,11 @@
 // Optional, production-only GA4. No form values, request IDs or uploaded files.
+import { denyClarityConsent } from './clarity.js';
 export const MEASUREMENT_ID = 'G-JDEMTRZS9X';
-export const CONSENT_KEY = 'ihub:analytics-choice:v1';
+// The v1 allow choice covered GA4 only, not session recordings.
+// Require fresh consent for both tools; preserve previous declines.
+export const CONSENT_KEY = 'ihub:analytics-choice:v2';
+const LEGACY_CONSENT_KEY = 'ihub:analytics-choice:v1';
+export const ANALYTICS_CHOICE_EVENT = 'ihub:analytics-choice-changed';
 export const PREFERENCES_EVENT = 'ihub:open-analytics-preferences';
 const SITE = 'https://www.ihubngl.com';
 const HOSTS = new Set(['www.ihubngl.com', 'ihubngl.com']);
@@ -23,7 +28,8 @@ let lastPageSent = null;
 function readStoredChoice() {
   try {
     const value = window.localStorage.getItem(CONSENT_KEY);
-    return value === 'allow' || value === 'decline' ? value : null;
+    if (value === 'allow' || value === 'decline') return value;
+    return window.localStorage.getItem(LEGACY_CONSENT_KEY) === 'decline' ? 'decline' : null;
   } catch { return null; }
 }
 export function getAnalyticsChoice() { return choice; }
@@ -107,10 +113,12 @@ export function setAnalyticsChoice(value, persist = true) {
       try {
         if (value === null) window.localStorage.removeItem(CONSENT_KEY);
         else window.localStorage.setItem(CONSENT_KEY, value);
+        window.localStorage.removeItem(LEGACY_CONSENT_KEY);
       } catch { /* Keep the current in-memory choice if storage is blocked. */ }
     }
     if (!isProduction()) return;
     if (value !== 'allow') {
+      denyClarityConsent();
       window['ga-disable-' + MEASUREMENT_ID] = true;
       if (initialized) window.gtag('consent', 'update', DENIED);
       clearAnalyticsCookies();
@@ -121,6 +129,9 @@ export function setAnalyticsChoice(value, persist = true) {
     if (initialized && oldChoice !== 'allow') window.gtag('consent', 'update', GRANTED);
     sendPage();
   } catch { /* Analytics cannot affect site functionality. */ }
+  finally {
+    try { window.dispatchEvent(new Event(ANALYTICS_CHOICE_EVENT)); } catch { /* Optional browser event. */ }
+  }
 }
 export function syncAnalyticsChoice() {
   setAnalyticsChoice(readStoredChoice(), false);

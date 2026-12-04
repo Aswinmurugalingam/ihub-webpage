@@ -8,6 +8,7 @@ import SplashScreen from './components/ui/SplashScreen';
 import PageLoader from './components/ui/PageLoader';
 import SeoManager from './components/ui/SeoManager';
 import AnalyticsPreferences from './components/ui/AnalyticsPreferences';
+import ClarityBoundary from './components/ui/ClarityBoundary';
 import { ProgressBar, WaFab } from './components/ui/Widgets';
 import { MobileStickyBar } from './components/sections/Sections';
 
@@ -125,7 +126,7 @@ export default function App() {
 
   return <MotionConfig reducedMotion="user">
     {/* The site mounts immediately so lazy chunks and hero assets load behind the short first-visit splash. */}
-    <BrowserRouter><SiteShell /></BrowserRouter>
+    <BrowserRouter><ClarityBoundary><SiteShell /></ClarityBoundary></BrowserRouter>
     <AnimatePresence>{refreshLoading && <PageLoader key="refresh-page-loader" />}</AnimatePresence>
     <AnimatePresence>{!splashDone && <SplashScreen key="splash" onDone={handleSplashDone} />}</AnimatePresence>
   </MotionConfig>;

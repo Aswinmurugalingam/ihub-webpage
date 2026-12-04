@@ -48,7 +48,7 @@ export default function AnalyticsPreferences() {
     <aside className={styles.panel} role="region" aria-labelledby="ihub-analytics-title">
       <div className={styles.eyebrow}>Your privacy</div>
       <h2 ref={heading} tabIndex={-1} id="ihub-analytics-title">Website analytics</h2>
-      <p>Optional analytics helps us improve the iHub website. We count visits and completed requests without including your form details. You can use every service without analytics.</p>
+      <p>Optional Google Analytics counts visits and completed requests. Microsoft Clarity helps us improve public pages using heatmaps and session recordings. Customer form pages are excluded from Clarity. You can use every service without analytics.</p>
       {choice && <p className={styles.current}>Current choice: {choice === 'allow' ? 'Analytics allowed' : 'Analytics declined'}</p>}
       <Link className={styles.policy} to="/privacy">Privacy policy &amp; preferences</Link>
       <div className={styles.actions}>
