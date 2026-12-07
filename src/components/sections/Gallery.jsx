@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import ScrollReveal from '../ui/ScrollReveal';
 import Icon from '../ui/Icon';
 import { GALLERY_ITEMS } from '../../data/siteData';
@@ -128,7 +128,7 @@ export default function Gallery() {
                     transition: { duration: .22 },
                   }}
                 >
-                  <img src={image.src} srcSet={image.srcSet} sizes="(max-width:700px) 380px, (max-width:900px) 390px, 425px" width={image.width} height={image.height} alt={g.label} loading="lazy" decoding="async" draggable="false" />
+                  <img src={image.src} srcSet={image.srcSet} sizes="(max-width:700px) clamp(220px, 67vw, 290px), (max-width:900px) clamp(230px, 31vw, 290px), clamp(230px, 17vw, 320px)" width={image.width} height={image.height} alt={g.label} loading="lazy" decoding="async" draggable="false" />
                   <div className={styles.frameGradient} />
                   <div className={styles.frameLabel}>{g.label}</div>
                 </motion.article>

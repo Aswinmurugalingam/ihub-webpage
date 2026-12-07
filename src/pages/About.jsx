@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { m as motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useRef } from 'react';
 import useElementActivity from '../hooks/useElementActivity';
 import { useNavigate } from 'react-router-dom';

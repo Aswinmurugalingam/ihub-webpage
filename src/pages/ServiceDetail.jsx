@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { SERVICES } from '../data/siteData';
 import { CtaBanner } from '../components/sections/Sections';
 import ScrollReveal from '../components/ui/ScrollReveal';

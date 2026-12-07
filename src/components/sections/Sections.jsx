@@ -1,13 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { PRICING, WHY_US, CONTACT_ITEMS } from '../../data/siteData';
 import TiltCard from '../ui/TiltCard';
 import ScrollReveal from '../ui/ScrollReveal';
 import Icon from '../ui/Icon';
 import SuccessModal from '../ui/SuccessModal';
 import DeviceScene from '../3d/DeviceScene';
-import { createEnquiry } from '../../services/backend';
 import styles from './Sections.module.css';
 
 /* ─── SCROLL-DRIVEN REPAIR JOURNEY ─── */
@@ -65,7 +64,7 @@ export function CtaBanner({ title, sub, btn1Text, btn1Link, btn2Text, btn2Link }
 export function ContactBlock({ formId='main' }) {
   const [status,setStatus]=useState('idle'); const [reference,setReference]=useState('');
   const formRef=useRef(null);
-  const handleSubmit=async(e)=>{e.preventDefault();setStatus('sending');const fd=new FormData(e.currentTarget);const payload={name:fd.get('name'),phone:fd.get('phone'),email:String(fd.get('email')||'').trim(),device:fd.get('device'),service:fd.get('service'),description:fd.get('description')};try{const result=await createEnquiry(payload);setReference(result.reference||'');setStatus('success')}catch{setStatus('error')}};
+  const handleSubmit=async(e)=>{e.preventDefault();setStatus('sending');const fd=new FormData(e.currentTarget);const payload={name:fd.get('name'),phone:fd.get('phone'),email:String(fd.get('email')||'').trim(),device:fd.get('device'),service:fd.get('service'),description:fd.get('description')};try{const {createEnquiry}=await import('../../services/backend');const result=await createEnquiry(payload);setReference(result.reference||'');setStatus('success')}catch{setStatus('error')}};
   const resetContact=()=>{formRef.current?.reset();setStatus('idle');setReference('');};
   return <div className={styles.contactGrid}>
     <SuccessModal open={status==='success'} eyebrow="Repair enquiry received" title="Request sent successfully" message="Your repair enquiry has reached the iHub Nagercoil team. Our staff will call or WhatsApp you to discuss the repair and next step." reference={reference} onOk={resetContact}/>

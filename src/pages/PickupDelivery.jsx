@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import Icon from '../components/ui/Icon';
 import ScrollReveal from '../components/ui/ScrollReveal';

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
 import useElementActivity from '../hooks/useElementActivity';
 import { Link } from 'react-router-dom';

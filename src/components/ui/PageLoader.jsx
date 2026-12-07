@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import { mark } from '../../data/imageAssets';
 
 export default function PageLoader() {
@@ -28,7 +28,7 @@ export default function PageLoader() {
       }}
     >
       <motion.img
-        src={mark.src} srcSet={mark.srcSet} sizes="86px"
+        src={mark.src} srcSet={mark.srcSet} sizes="112px"
         alt=""
         aria-hidden="true"
         width="86"

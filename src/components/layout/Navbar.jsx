@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import { logo } from '../../data/imageAssets';
 import Icon from '../ui/Icon';
 import { useScrollThreshold } from '../../hooks/useScrollUi';

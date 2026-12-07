@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:ihubngl.com:information:repair-guides",
+      "displayName": "iHub Nagercoil public repair guides",
+      "type": "text/plain",
+      "url": "https://www.ihubngl.com/llms.txt",
+      "description": "Public repair service, booking, pricing and contact page directory for iHub Nagercoil. Informational only; no automated booking API or private customer data is exposed.",
+      "representativeQueries": [
+        "Find mobile phone repair services in Nagercoil",
+        "Where can I book an eligible device pickup in Nagercoil?",
+        "Find iHub laptop repair guides and contact details."
+      ]
+    }
+  ]
+}

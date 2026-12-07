@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m as motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { SERVICES } from '../../data/siteData';
 import TiltCard from '../ui/TiltCard';

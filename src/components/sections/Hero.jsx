@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import Icon from '../ui/Icon';
 import { heroIphone, heroTech, heroBoard, gallery2, gallery4 } from '../../data/imageAssets';
@@ -150,7 +150,7 @@ function StackedRepairShowcase() {
               inert={activeCard ? undefined : ''}
             >
               <div className={styles.cardImage}>
-                <img src={card.image.src} srcSet={card.image.srcSet} sizes="(max-width: 420px) 380px, (max-width: 620px) 440px, (max-width: 1180px) 610px, 580px" width={card.image.width} height={card.image.height} alt={`${card.title} at iHub repair lab`} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} />
+                <img src={card.image.src} srcSet={card.image.srcSet} sizes="(max-width:420px) 76vw, (max-width:620px) 72vw, (max-width:820px) 64vw, (max-width:1180px) 470px, clamp(320px, 28vw, 540px)" width={card.image.width} height={card.image.height} alt={`${card.title} at iHub repair lab`} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} />
                 <div className={styles.cardShade} />
                 <div className={styles.cardShine} aria-hidden="true" />
               </div>

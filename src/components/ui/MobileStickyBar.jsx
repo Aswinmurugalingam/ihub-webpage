@@ -1,6 +1,6 @@
 import { useScrollThreshold } from '../../hooks/useScrollUi';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m as motion, AnimatePresence } from 'framer-motion';
 import Icon from './Icon';
 import styles from './MobileStickyBar.module.css';
 

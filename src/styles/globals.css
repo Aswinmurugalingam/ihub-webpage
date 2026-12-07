@@ -14,8 +14,8 @@
   --card: rgba(28, 25, 21, 0.9);
   --radius: 14px;
   --font-display: "Archivo Black", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", monospace;
   --nav-h: 68px;
 }
 

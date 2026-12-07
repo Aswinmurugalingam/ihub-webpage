@@ -34,6 +34,8 @@ function loadLeaflet() {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.href = LEAFLET_CSS;
+      link.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+      link.crossOrigin = 'anonymous';
       link.dataset.ihubLeaflet = 'true';
       document.head.appendChild(link);
     }
@@ -47,6 +49,8 @@ function loadLeaflet() {
 
     const script = document.createElement('script');
     script.src = LEAFLET_JS;
+    script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+    script.crossOrigin = 'anonymous';
     script.async = true;
     script.dataset.ihubLeaflet = 'true';
     script.onload = () => resolve(window.L);

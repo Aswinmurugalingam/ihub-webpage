@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { PricingSection, CtaBanner } from '../components/sections/Sections';
 import Icon from '../components/ui/Icon';
 

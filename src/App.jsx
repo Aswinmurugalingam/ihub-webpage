@@ -1,6 +1,6 @@
 import { useState, useEffect, Suspense, lazy, useCallback, useRef } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { AnimatePresence, MotionConfig, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, MotionConfig, LazyMotion, domAnimation, m as motion, useReducedMotion } from 'framer-motion';
 
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -128,10 +128,10 @@ export default function App() {
     setSplashDone(true);
   }, []);
 
-  return <MotionConfig reducedMotion="user">
+  return <LazyMotion features={domAnimation} strict><MotionConfig reducedMotion="user">
     {/* The site mounts immediately so lazy chunks and hero assets load behind the short first-visit splash. */}
     <BrowserRouter><ClarityBoundary><SiteShell /></ClarityBoundary></BrowserRouter>
     <AnimatePresence>{refreshLoading && <PageLoader key="refresh-page-loader" />}</AnimatePresence>
     <AnimatePresence>{!splashDone && <SplashScreen key="splash" onDone={handleSplashDone} />}</AnimatePresence>
-  </MotionConfig>;
+  </MotionConfig></LazyMotion>;
 }

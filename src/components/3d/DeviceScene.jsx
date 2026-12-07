@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m as motion, useReducedMotion } from 'framer-motion';
 import styles from './DeviceScene.module.css';
 import useElementActivity from '../../hooks/useElementActivity';
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m as motion, useReducedMotion } from 'framer-motion';
 import Icon from './Icon';
 import { trackSuccessfulRequest } from '../../services/analytics';
 import styles from './SuccessModal.module.css';

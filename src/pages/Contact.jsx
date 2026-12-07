@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { m as motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ContactBlock } from '../components/sections/Sections';
 import { CONTACT_ITEMS } from '../data/siteData';
