@@ -126,3 +126,23 @@
   .frame { width: clamp(220px, 67vw, 290px); height: clamp(285px, 86vw, 380px); }
   .strip { padding-inline: 22px; gap: 16px; }
 }
+
+/* Native horizontal swiping must also allow vertical page scrolling. */
+.outer { touch-action: auto; }
+@media (max-width: 900px) and (pointer: coarse) {
+  .outer { cursor: auto; }
+  .frame, .frame:hover {
+    will-change: auto;
+    box-shadow: 0 16px 38px -18px rgba(0,0,0,.85), 0 12px 30px -20px rgba(245,130,32,.24);
+  }
+  .frame:hover img { transform: none; }
+  .frameLabel {
+    background: rgba(0,0,0,.82);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Keep image zoom on desktop, but do not reserve GPU layers for every photo. */
+.frame { will-change: auto; }
+.frameLabel { background: rgba(0,0,0,.78); -webkit-backdrop-filter: none; backdrop-filter: none; }

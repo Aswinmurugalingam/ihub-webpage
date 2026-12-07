@@ -10,7 +10,7 @@ import SeoManager from './components/ui/SeoManager';
 import AnalyticsPreferences from './components/ui/AnalyticsPreferences';
 import ClarityBoundary from './components/ui/ClarityBoundary';
 import { ProgressBar, WaFab } from './components/ui/Widgets';
-import { MobileStickyBar } from './components/sections/Sections';
+import MobileStickyBar from './components/ui/MobileStickyBar';
 import { SERVICE_PATHS } from './data/serviceSeo.js';
 import './styles/serviceSeo.css';
 

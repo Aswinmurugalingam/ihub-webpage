@@ -243,3 +243,10 @@
 @media (prefers-reduced-motion: reduce) {
   .closeBtn:hover { transform:none; }
 }
+
+/* These cards already have near-opaque backgrounds. Avoid live blur on phones. */
+@media (max-width: 768px) and (pointer: coarse) {
+  .card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+.card { -webkit-backdrop-filter: none; backdrop-filter: none; }

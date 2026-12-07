@@ -51,3 +51,7 @@
 @media(max-width:900px){.stage{min-height:480px}.compact{min-height:340px}.labels{display:none}}
 @media(max-width:600px){.stage{min-height:410px}.phone{width:160px;height:322px}.part{border-radius:26px}.frame{border-radius:29px}.screenText strong{font-size:1.7rem}.board{inset:38px 19px 51px}.battery{inset:106px 34px 42px}.camera{transform:scale(.74) translate(-12px,-12px);transform-origin:top left}.exploded .screen{transform:translate3d(40px,-5px,62px)}.exploded .battery{transform:translate3d(-38px,5px,25px)}}
 @media(prefers-reduced-motion:reduce){.halo{animation:none}.phone{transition:none!important}}
+
+.stage[data-animation-active="false"] .halo,
+:global(html[data-ihub-scrolling]) .halo { animation-play-state: paused; }
+.labels span { -webkit-backdrop-filter: none; backdrop-filter: none; }

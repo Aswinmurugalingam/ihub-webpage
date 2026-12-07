@@ -1,4 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
+import useElementActivity from '../hooks/useElementActivity';
 import { Link } from 'react-router-dom';
 import ServicesGrid from '../components/sections/ServicesGrid';
 import ServiceGuides from '../components/sections/ServiceGuides';
@@ -16,8 +18,13 @@ const servicePods = [
 
 function RepairLabDeck() {
   const reduceMotion = useReducedMotion();
+  const stageRef = useRef(null);
+  const isActive = useElementActivity(stageRef);
+  const float = isActive && !reduceMotion;
   return (
     <motion.div
+      ref={stageRef}
+      data-animation-active={isActive}
       className={styles.labStage}
       initial={reduceMotion ? false : { opacity: 0, scale: .97, x: 18 }}
       animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -33,8 +40,8 @@ function RepairLabDeck() {
 
       <motion.div
         className={styles.laptopDevice}
-        animate={reduceMotion ? undefined : { y: [0, -5, 0], rotateZ: [-4, -3.2, -4] }}
-        transition={reduceMotion ? undefined : { duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        animate={float ? { y: [0, -5, 0], rotateZ: [-4, -3.2, -4] } : { y: 0, rotateZ: -4 }}
+        transition={float ? { duration: 8, repeat: Infinity, ease: 'easeInOut' } : { duration: 0 }}
       >
         <div className={styles.laptopScreen}>
           <span>MACBOOK / LAPTOP</span>
@@ -46,8 +53,8 @@ function RepairLabDeck() {
 
       <motion.div
         className={styles.tabletDevice}
-        animate={reduceMotion ? undefined : { y: [4, -4, 4], rotateZ: [6, 5.2, 6] }}
-        transition={reduceMotion ? undefined : { duration: 7.6, repeat: Infinity, ease: 'easeInOut' }}
+        animate={float ? { y: [4, -4, 4], rotateZ: [6, 5.2, 6] } : { y: 0, rotateZ: 6 }}
+        transition={float ? { duration: 7.6, repeat: Infinity, ease: 'easeInOut' } : { duration: 0 }}
       >
         <div className={styles.tabletCamera} />
         <Icon name="tablet" size={42} />
@@ -56,8 +63,8 @@ function RepairLabDeck() {
 
       <motion.div
         className={styles.phoneDevice}
-        animate={reduceMotion ? undefined : { y: [-6, 6, -6], rotateY: [-3, 3, -3] }}
-        transition={reduceMotion ? undefined : { duration: 7.2, repeat: Infinity, ease: 'easeInOut' }}
+        animate={float ? { y: [-6, 6, -6], rotateY: [-3, 3, -3] } : { y: 0, rotateY: 0 }}
+        transition={float ? { duration: 7.2, repeat: Infinity, ease: 'easeInOut' } : { duration: 0 }}
       >
         <div className={styles.phoneNotch} />
         <div className={styles.phoneDisplay}>
@@ -77,8 +84,8 @@ function RepairLabDeck() {
         <motion.div
           key={label}
           className={`${styles.servicePod} ${styles[`pod${index}`]}`}
-          animate={reduceMotion ? undefined : { y: index % 2 ? [4, -4, 4] : [-4, 4, -4] }}
-          transition={reduceMotion ? undefined : { duration: 5.8 + index * .45, repeat: Infinity, ease: 'easeInOut', delay: index * .18 }}
+          animate={float ? { y: index % 2 ? [4, -4, 4] : [-4, 4, -4] } : { y: 0 }}
+          transition={float ? { duration: 5.8 + index * .45, repeat: Infinity, ease: 'easeInOut', delay: index * .18 } : { duration: 0 }}
         >
           <div className={styles.podIcon}><Icon name={icon} size={18}/></div>
           <div><span>REPAIR</span><strong>{label}</strong></div>

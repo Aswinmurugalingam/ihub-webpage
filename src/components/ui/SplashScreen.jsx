@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import markImg from '../../assets/mark.png';
+import { mark } from '../../data/imageAssets';
 
 export default function SplashScreen({ onDone }) {
   const [phase, setPhase] = useState('in'); // 'in' | 'hold' | 'out'
@@ -52,7 +52,7 @@ export default function SplashScreen({ onDone }) {
           />
 
           <motion.img
-            src={markImg}
+            src={mark.src} srcSet={mark.srcSet} sizes="112px"
             alt="iHub"
             width="112"
             height="116"

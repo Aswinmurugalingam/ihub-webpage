@@ -405,7 +405,7 @@
   margin-bottom: 10px;
 }
 
-.cardContent h3 {
+.cardContent h2 {
   margin: 0;
   max-width: 92%;
   font-size: clamp(1.45rem, 2vw, 2.35rem);
@@ -548,7 +548,7 @@
   .posRightFar { width: 34%; height: 53%; opacity: .34; }
   .posLeftFar { left: 3%; }
   .posRightFar { left: 97%; }
-  .cardContent h3 { font-size: 1.6rem; }
+  .cardContent h2 { font-size: 1.6rem; }
   .cardContent p { font-size: .7rem; }
 }
 
@@ -595,7 +595,7 @@
   .posRightNear { left: 87%; transform: translate(-50%, -50%) translateZ(8px) rotateY(-20deg) rotateZ(4deg) scale(.96); }
   .posLeftFar,
   .posRightFar { opacity: 0; pointer-events: none; }
-  .cardContent h3 { font-size: 1.45rem; }
+  .cardContent h2 { font-size: 1.45rem; }
   .cardContent p { font-size: .67rem; margin: 9px 0 11px; }
   .cardChips { gap: 5px; margin-bottom: 12px; }
   .cardChips span { font-size: .52rem; padding: 5px 7px; }
@@ -611,7 +611,7 @@
   .posRightNear { width: 52%; height: 55%; }
   .posLeftNear { left: 10%; }
   .posRightNear { left: 90%; }
-  .cardContent h3 { font-size: 1.28rem; }
+  .cardContent h2 { font-size: 1.28rem; }
   .cardContent p {
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -631,4 +631,62 @@
   .cardShine { animation: none; }
   .showcaseStage { transform: none; }
   .repairCard { transition-duration: .01ms; }
+}
+
+/* Transform-only background animation is paused when the hero is not visible. */
+.hero[data-animation-active="false"] .orb1,
+.hero[data-animation-active="false"] .orb2,
+.showcaseStage[data-animation-active="false"] .cardShine { animation-play-state: paused; }
+.hero[data-animation-active="true"] .orb1,
+.hero[data-animation-active="true"] .orb2 { will-change: transform; }
+
+/* Mobile rendering budget: retain the rotating card stack, not the costly
+   continuously moving blur layers and shine over the images. */
+@media (max-width: 760px) and (pointer: coarse) {
+  .hero .orb1 {
+    background: radial-gradient(circle, rgba(245,130,32,.21), transparent 70%);
+  }
+  .hero .orb2 {
+    background: radial-gradient(circle, rgba(245,130,32,.08), transparent 70%);
+  }
+  .hero .orb1, .hero .orb2 {
+    animation: none;
+    filter: none;
+    will-change: auto;
+  }
+  .showcaseShell::before, .showcaseShell::after, .stageFloor { filter: none; }
+  .showcaseBadge {
+    background: rgba(12,10,8,.94);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .repairCard {
+    box-shadow: 0 22px 46px -24px rgba(0,0,0,.94), 0 12px 32px -20px rgba(245,130,32,.35);
+    transition: left .5s cubic-bezier(.22,1,.36,1),
+      width .5s cubic-bezier(.22,1,.36,1),
+      height .5s cubic-bezier(.22,1,.36,1),
+      transform .5s cubic-bezier(.22,1,.36,1), opacity .42s ease, border-color .25s ease;
+  }
+  .posCenter {
+    box-shadow: 0 26px 50px -24px rgba(0,0,0,.96), 0 16px 40px -22px rgba(245,130,32,.55);
+  }
+  .cardShine { animation: none; opacity: 0; }
+  .posCenter:hover .cardImage img { transform: scale(1.025); }
+}
+@media (max-width: 760px) and (pointer: coarse) and (prefers-reduced-motion: reduce) {
+  .repairCard { transition-duration: .01ms; }
+}
+
+/* A radial gradient gives the same warm glow without a large blur surface. */
+.orb1 { background: radial-gradient(circle, rgba(245,130,32,.22), transparent 70%); filter: none; }
+.orb2 { background: radial-gradient(circle, rgba(245,130,32,.09), transparent 70%); filter: none; }
+.hero[data-animation-active="true"] .orb1, .hero[data-animation-active="true"] .orb2 { will-change: auto; }
+.showcaseBadge { background: rgba(12,10,8,.94); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.repairCard:not(.posCenter) .cardShine { animation-play-state: paused; opacity: 0; }
+:global(html[data-ihub-scrolling]) .orb1,
+:global(html[data-ihub-scrolling]) .orb2,
+:global(html[data-ihub-scrolling]) .cardShine { animation-play-state: paused; }
+@media (max-width: 760px) {
+  .hero .orb1, .hero .orb2 { animation: none; }
+  .cardShine { animation: none; opacity: 0; }
 }

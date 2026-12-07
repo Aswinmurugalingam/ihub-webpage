@@ -48,3 +48,9 @@
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
+
+.brands[data-animation-active="false"] .track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .track { animation-play-state: paused; } }
+
+/* Pause only the decorative ticker while the document is moving. */
+:global(html[data-ihub-scrolling]) .track { animation-play-state: paused; }

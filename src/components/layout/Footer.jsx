@@ -1,6 +1,7 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CONTACT_ITEMS } from '../../data/siteData';
-import logoImg from '../../assets/logo.png';
+import { logo } from '../../data/imageAssets';
 import Icon from '../ui/Icon';
 import styles from './Footer.module.css';
 
@@ -11,16 +12,36 @@ const TRUST_ITEMS = [
   { icon: 'message', title: 'WhatsApp Support', text: 'Easy repair follow-up' },
 ];
 
+function DeferredMap({ location }) {
+  const box = useRef(null);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    if (loaded || !box.current) return undefined;
+    if (!('IntersectionObserver' in window)) { setLoaded(true); return undefined; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      setLoaded(true);
+      observer.disconnect();
+    }, { rootMargin: '60px 0px', threshold: 0.01 });
+    observer.observe(box.current);
+    return () => observer.disconnect();
+  }, [loaded]);
+  return <div className={styles.mapBox} ref={box}>
+    {loaded ? <iframe title="Chettikulam Junction area map; use Get Directions for the supplied shop location" src={location.mapEmbed} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>
+      : <button type="button" className={styles.mapPreview} onClick={() => setLoaded(true)} aria-label="Load interactive area map"><Icon name="pin" size={25}/><span>Chettikulam Junction</span><small>Load interactive map</small></button>}
+    <a href={location.href} target="_blank" rel="noopener noreferrer" className={styles.mapPin}><Icon name="pin" size={16}/>Get Directions</a>
+  </div>;
+}
+
 export default function Footer(){
   const location=CONTACT_ITEMS.find(i=>i.label==='Store Location');
   const phone=CONTACT_ITEMS.find(i=>i.label==='Call Us');
-  const mapSrc=location.mapEmbed;
 
   return <footer className={styles.footer}>
     <div className="container">
       <div className={styles.grid}>
         <div className={styles.brand}>
-          <Link to="/"><img src={logoImg} alt="iHub Nagercoil" className={styles.logoImg} width="600" height="229" loading="lazy" decoding="async"/></Link>
+          <Link to="/"><img src={logo.src} srcSet={logo.srcSet} sizes="136px" alt="iHub Nagercoil" className={styles.logoImg} width="600" height="229" loading="lazy" decoding="async"/></Link>
           <p className={styles.brandText}>Professional multi-brand device repair in Nagercoil, with transparent diagnosis, quality-focused repair and convenient pickup & delivery for supported devices.</p>
         </div>
 
@@ -54,10 +75,7 @@ export default function Footer(){
 
         <div className={styles.mapCol}>
           <div className={styles.colTitle}>Find Us · Area Map</div>
-          <div className={styles.mapBox}>
-            <iframe title="Chettikulam Junction area map; use Get Directions for the supplied shop location" src={mapSrc} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen/>
-            <a href={location.href} target="_blank" rel="noopener noreferrer" className={styles.mapPin}><Icon name="pin" size={16}/>Get Directions</a>
-          </div>
+          <DeferredMap location={location} />
         </div>
 
         <div className={styles.trustStrip} aria-label="Why choose iHub">

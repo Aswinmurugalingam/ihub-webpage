@@ -137,3 +137,23 @@
 }.accentLink{color:var(--brand2)!important}.mobileLink{display:flex!important;align-items:center;gap:8px}.mobileCta{gap:8px}
 @media(max-width:1180px){.links{gap:20px}.link{font-size:.8rem}}
 @media(max-width:980px){.links,.cta{display:none}.hamburger{display:flex}}
+
+/* V42 mobile performance: avoid repainting the moving page behind fixed chrome. */
+@media (max-width: 980px) and (pointer: coarse) {
+  .navbar.scrolled {
+    background: rgba(14, 12, 10, .97);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .navbar { transition: background .2s, border-color .2s; }
+  .mobileMenu {
+    background: rgba(14, 12, 10, .98);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* A nearly opaque header avoids sampling/repainting the moving page below it. */
+.navbar { transition: background .2s, border-color .2s; border-bottom: 1px solid transparent; }
+.navbar.scrolled { background: rgba(14,12,10,.97); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: rgba(245,130,32,.15); }
+.mobileMenu { background: rgba(14,12,10,.98); -webkit-backdrop-filter: none; backdrop-filter: none; }

@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import logoImg from '../../assets/logo.png';
+import { logo } from '../../data/imageAssets';
 import Icon from '../ui/Icon';
+import { useScrollThreshold } from '../../hooks/useScrollUi';
 import styles from './Navbar.module.css';
 
 const NAV_LINKS = [
@@ -15,13 +16,12 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar(){
-  const [scrolled,setScrolled]=useState(false); const [menuOpen,setMenuOpen]=useState(false); const location=useLocation();
-  useEffect(()=>{const onScroll=()=>setScrolled(window.scrollY>8);window.addEventListener('scroll',onScroll,{passive:true});return()=>window.removeEventListener('scroll',onScroll)},[]);
+  const scrolled=useScrollThreshold(8); const [menuOpen,setMenuOpen]=useState(false); const location=useLocation();
   useEffect(()=>setMenuOpen(false),[location.pathname,location.hash]);
   const active=(to)=>to==='/'?location.pathname==='/':location.pathname.startsWith(to);
   return <>
     <header className={`${styles.navbar} ${scrolled?styles.scrolled:''}`}><div className={`container ${styles.inner}`}>
-      <Link to="/" className={styles.logo}><img src={logoImg} alt="iHub Nagercoil" className={styles.logoImg} width="600" height="229" fetchPriority="high" decoding="async"/></Link>
+      <Link to="/" className={styles.logo}><img src={logo.src} srcSet={logo.srcSet} sizes="136px" alt="iHub Nagercoil" className={styles.logoImg} width="600" height="229" fetchPriority="high" decoding="async"/></Link>
       <nav className={styles.links}>{NAV_LINKS.map(l=><Link key={l.to} to={l.to} className={`${styles.link} ${active(l.to)?styles.active:''} ${l.accent?styles.accentLink:''}`}>{l.label}</Link>)}</nav>
       <Link to="/pickup-delivery#book-repair" className={`${styles.cta} brand-grad`}><Icon name="calendar" size={16}/>Book Repair</Link>
       <button className={styles.hamburger} onClick={()=>setMenuOpen(v=>!v)} aria-label="Open navigation" aria-expanded={menuOpen}><span className={menuOpen?styles.barOpen:''}/><span className={menuOpen?styles.barOpen:''}/><span className={menuOpen?styles.barOpen:''}/></button>

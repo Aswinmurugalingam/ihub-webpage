@@ -1,15 +1,18 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import styles from './DeviceScene.module.css';
+import useElementActivity from '../../hooks/useElementActivity';
 
 const partNames = ['screen','camera','battery','board','port'];
 
 export default function DeviceScene({ compact = false, exploded = false, highlight = '', label = 'iHub device visualizer' }) {
   const stageRef = useRef(null);
   const reduceMotion = useReducedMotion();
+  const isActive = useElementActivity(stageRef);
+  const float = isActive && !reduceMotion;
 
   const onMove = (e) => {
-    if (reduceMotion || !stageRef.current) return;
+    if (reduceMotion || !stageRef.current || document.documentElement.hasAttribute('data-ihub-scrolling') || window.matchMedia('(pointer: coarse)').matches) return;
     const r = stageRef.current.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - .5;
     const y = (e.clientY - r.top) / r.height - .5;
@@ -30,6 +33,7 @@ export default function DeviceScene({ compact = false, exploded = false, highlig
   return (
     <div
       ref={stageRef}
+      data-animation-active={isActive}
       className={`${styles.stage} ${compact ? styles.compact : ''} ${exploded ? styles.exploded : ''}`}
       onMouseMove={onMove}
       onMouseLeave={onLeave}
@@ -40,8 +44,8 @@ export default function DeviceScene({ compact = false, exploded = false, highlig
       <div className={styles.halo} />
       <motion.div
         className={styles.phone}
-        animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+        animate={float ? { y: [0, -10, 0] } : { y: 0 }}
+        transition={float ? { duration: 5, repeat: Infinity, ease: 'easeInOut' } : { duration: 0 }}
       >
         <div className={`${styles.part} ${styles.back}`} />
         <div className={`${styles.part} ${styles.board} ${highlight === 'board' ? styles.active : ''}`}>

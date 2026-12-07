@@ -2,11 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import Icon from '../ui/Icon';
-import iphoneImg from '../../assets/hero-iphone.jpg';
-import techImg from '../../assets/hero-tech.jpg';
-import boardImg from '../../assets/hero-board.jpg';
-import galleryLaptop from '../../assets/gallery2.jpg';
-import galleryStack from '../../assets/gallery4.jpg';
+import { heroIphone, heroTech, heroBoard, gallery2, gallery4 } from '../../data/imageAssets';
+import useElementActivity from '../../hooks/useElementActivity';
 import styles from './Hero.module.css';
 
 const proof = [
@@ -18,35 +15,35 @@ const proof = [
 
 const repairCards = [
   {
-    src: techImg,
+    image: heroTech,
     eyebrow: 'IHUB WORKSHOP',
     title: 'Precision Repair',
     description: 'Professional bench work with careful diagnosis, clean handling and quality checks before return.',
     chips: ['Workshop care', 'Quality check', 'Multi-device'],
   },
   {
-    src: iphoneImg,
+    image: heroIphone,
     eyebrow: 'IPHONE CARE',
     title: 'Display & Screen Repair',
     description: 'Display inspection and repair support for cracked, damaged or non-responsive iPhone screens.',
     chips: ['Display', 'Touch', 'Screen care'],
   },
   {
-    src: boardImg,
+    image: heroBoard,
     eyebrow: 'BOARD LAB',
     title: 'Chip-Level Diagnosis',
     description: 'Detailed board inspection for complex charging, power, liquid damage and component-level faults.',
     chips: ['Logic board', 'Power', 'Diagnostics'],
   },
   {
-    src: galleryLaptop,
+    image: gallery2,
     eyebrow: 'MACBOOK & LAPTOP',
     title: 'Logic Diagnosis',
     description: 'Structured diagnosis for laptops and MacBooks covering power, board, display and charging issues.',
     chips: ['MacBook', 'Laptop', 'Board care'],
   },
   {
-    src: galleryStack,
+    image: gallery4,
     eyebrow: 'MULTI-BRAND CARE',
     title: 'One Repair Hub',
     description: 'iPhone, Android, MacBook, laptop and tablet repair handled through one professional repair centre.',
@@ -71,25 +68,30 @@ function positionClass(offset) {
 function StackedRepairShowcase() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [focused, setFocused] = useState(false);
   const stageRef = useRef(null);
   const pointerFrameRef = useRef(0);
+  const isActive = useElementActivity(stageRef);
+  useEffect(() => () => { if (pointerFrameRef.current) cancelAnimationFrame(pointerFrameRef.current); }, []);
 
   useEffect(() => {
-    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!isActive || paused || focused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const timer = window.setInterval(() => {
+      if (document.documentElement.hasAttribute('data-ihub-scrolling')) return;
       setActive((current) => (current + 1) % repairCards.length);
     }, 4400);
     return () => window.clearInterval(timer);
-  }, [paused]);
+  }, [paused, focused, isActive]);
 
 
   const handlePointerMove = (event) => {
     const stage = stageRef.current;
-    if (!stage || window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!stage || event.pointerType !== 'mouse' || document.documentElement.hasAttribute('data-ihub-scrolling') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (pointerFrameRef.current) cancelAnimationFrame(pointerFrameRef.current);
     const clientX = event.clientX;
     const clientY = event.clientY;
     pointerFrameRef.current = requestAnimationFrame(() => {
+      pointerFrameRef.current = 0;
       const rect = stage.getBoundingClientRect();
       const x = (clientX - rect.left) / rect.width;
       const y = (clientY - rect.top) / rect.height;
@@ -114,6 +116,8 @@ function StackedRepairShowcase() {
   return (
     <div
       className={styles.showcaseShell}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => {
         setPaused(false);
@@ -128,6 +132,7 @@ function StackedRepairShowcase() {
       <div
         ref={stageRef}
         className={styles.showcaseStage}
+        data-animation-active={isActive}
         onPointerMove={handlePointerMove}
       >
         <div className={styles.stageGlow} aria-hidden="true" />
@@ -142,16 +147,17 @@ function StackedRepairShowcase() {
               key={card.title}
               className={`${styles.repairCard} ${styles[positionClass(offset)]}`}
               aria-hidden={!activeCard}
+              inert={activeCard ? undefined : ''}
             >
               <div className={styles.cardImage}>
-                <img src={card.src} alt={`${card.title} at iHub repair lab`} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} />
+                <img src={card.image.src} srcSet={card.image.srcSet} sizes="(max-width: 420px) 380px, (max-width: 620px) 440px, (max-width: 1180px) 610px, 580px" width={card.image.width} height={card.image.height} alt={`${card.title} at iHub repair lab`} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" fetchPriority={index === 0 ? 'high' : 'auto'} />
                 <div className={styles.cardShade} />
                 <div className={styles.cardShine} aria-hidden="true" />
               </div>
 
               <div className={styles.cardContent}>
                 <span className={styles.cardEyebrow}>{card.eyebrow}</span>
-                <h3>{card.title}</h3>
+                <h2>{card.title}</h2>
                 <p>{card.description}</p>
                 <div className={styles.cardChips}>
                   {card.chips.map((chip) => <span key={chip}>{chip}</span>)}
@@ -159,6 +165,7 @@ function StackedRepairShowcase() {
                 <Link
                   to="/services"
                   className={styles.cardCta}
+                  tabIndex={activeCard ? 0 : -1}
                   onClick={(event) => event.stopPropagation()}
                 >
                   View Services <span aria-hidden="true">→</span>
@@ -187,8 +194,10 @@ function StackedRepairShowcase() {
 }
 
 export default function Hero() {
+  const heroRef = useRef(null);
+  const isActive = useElementActivity(heroRef);
   return (
-    <section className={styles.hero}>
+    <section ref={heroRef} className={styles.hero} data-animation-active={isActive}>
       <div className={styles.orb1} />
       <div className={styles.orb2} />
       <div className="container">
@@ -215,9 +224,9 @@ export default function Hero() {
 
             <motion.p
               className={styles.subtext}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0.92, y: 4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.3 }}
+              transition={{ duration: 0.25 }}
             >
               iPhone, Android, MacBook, laptop and tablet repair with clear diagnosis,
               transparent approval and convenient pickup & return delivery for supported devices in

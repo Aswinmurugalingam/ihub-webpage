@@ -556,3 +556,8 @@
   .ringOuter,.ringMiddle,.ringInner,.scanBeam,.deviceSweep,.livePill i,.coreBase i{animation:none}
   .coreStage{transform:none}
 }
+
+/* Limit decorative movement to the visible repair core. */
+.coreShell[data-animation-active="false"] :is(.ringOuter,.ringMiddle,.ringInner,.scanBeam,.deviceSweep,.livePill i,.coreBase i),
+:global(html[data-ihub-scrolling]) :is(.ringOuter,.ringMiddle,.ringInner,.scanBeam,.deviceSweep,.livePill i,.coreBase i) { animation-play-state: paused; }
+.coreNode, .coreStatus { -webkit-backdrop-filter: none; backdrop-filter: none; }

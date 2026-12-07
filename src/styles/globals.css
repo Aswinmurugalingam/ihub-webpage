@@ -33,7 +33,7 @@ body {
   background-image:
     radial-gradient(ellipse at top, rgba(245,130,32,.10) 0%, transparent 55%),
     radial-gradient(ellipse at bottom, rgba(245,130,32,.05) 0%, transparent 60%);
-  background-attachment: fixed;
+  background-attachment: scroll;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -45,7 +45,7 @@ input, textarea { cursor: text; }
 main, section { width: 100%; }
 /* Keep the footer below the fold while a lazy page/hero is resolving.
    This prevents a footer flash on hard refresh or direct page entry. */
-main { min-height: calc(100vh - var(--nav-h)); }
+main { min-height: 100vh; min-height: 100svh; }
 h1, h2, h3, h4 {
   font-family: var(--font-display);
   line-height: .95;
@@ -166,3 +166,54 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:-1;ba
 @media(max-width:1024px){body{background-attachment:scroll}}
 @media(pointer:coarse){.card-3d{transform:none!important;will-change:auto}.btn-primary:hover{transform:none}}
 @media(max-width:768px){body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}.wa-fab{display:none!important}}
+
+/* Avoid expensive live glass effects on nearly opaque mobile cards. */
+@media (max-width: 768px) and (pointer: coarse) {
+  .card-3d, .btn-secondary { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* V42 desktop + mobile scroll optimisation. Native scrolling remains enabled. */
+.ihub-progress-track {
+  position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+  z-index: 1000; pointer-events: none; background: rgba(245,130,32,.1);
+}
+.ihub-progress-fill {
+  width: 100%; height: 100%; transform: scaleX(0); transform-origin: left;
+  background: linear-gradient(90deg, #f58220, #ffaa50);
+}
+@supports (animation-timeline: scroll(root block)) {
+  .ihub-progress-fill {
+    animation: ihub-scroll-progress linear both;
+    animation-duration: auto;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes ihub-scroll-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) { .ihub-progress-track { display: none; } }
+}
+.ihub-reveal {
+  opacity: 0; transform: translate3d(0, 16px, 0);
+  transition: opacity .28s ease-out var(--ihub-reveal-delay, 0s), transform .34s cubic-bezier(.22,1,.36,1) var(--ihub-reveal-delay, 0s);
+}
+.ihub-reveal[data-direction="left"] { transform: translate3d(-16px, 0, 0); }
+.ihub-reveal[data-direction="right"] { transform: translate3d(16px, 0, 0); }
+.ihub-reveal[data-direction="scale"] { transform: scale(.975); }
+.ihub-reveal[data-revealed="true"], .ihub-reveal:focus-within { opacity: 1; transform: none; }
+.ihub-reveal:focus-within { transition-delay: 0s; }
+.ihub-tilt { transition: opacity .28s ease-out, transform .34s cubic-bezier(.22,1,.36,1), box-shadow .25s, border-color .24s; }
+@media (hover: hover) and (pointer: fine) {
+  .ihub-tilt[data-revealed="true"][data-tilting="true"] {
+    transform: perspective(900px) rotateX(var(--ihub-tilt-rx, 0deg)) rotateY(var(--ihub-tilt-ry, 0deg)) translateZ(6px);
+    box-shadow: 0 26px 64px -18px rgba(245,130,32,.36);
+    border-color: rgba(245,130,32,.36);
+  }
+  html[data-ihub-scrolling] .ihub-tilt[data-revealed="true"][data-tilting="true"] { transform: none; }
+}
+.ihub-wa-pulse { position: absolute; inset: 0; border-radius: 50%; background: #25D366; animation: ihub-wa-pulse 2.8s ease-out infinite; pointer-events: none; }
+@keyframes ihub-wa-pulse { 0%,100% { transform: scale(1); opacity: .5; } 50% { transform: scale(1.28); opacity: 0; } }
+html[data-ihub-scrolling] .ihub-wa-pulse { animation-play-state: paused; }
+@media (max-width: 768px) { .ihub-wa-pulse { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ihub-reveal, .ihub-reveal[data-direction], .ihub-tilt[data-revealed][data-tilting] { opacity: 1; transform: none; transition: none; }
+  .ihub-wa-pulse { animation: none; }
+}
+.card-3d, .btn-secondary { -webkit-backdrop-filter: none; backdrop-filter: none; }

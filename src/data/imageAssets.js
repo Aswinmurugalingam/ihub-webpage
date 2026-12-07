@@ -1,0 +1,38 @@
+// Responsive copies of original artwork; no visual asset substitutions.
+import logo150 from '../assets/optimized/logo-150.webp';
+import logo300 from '../assets/optimized/logo-300.webp';
+import logo450 from '../assets/optimized/logo-450.webp';
+import mark112 from '../assets/optimized/mark-112.webp';
+import mark224 from '../assets/optimized/mark-224.webp';
+import mark336 from '../assets/optimized/mark-336.webp';
+import heroIphone360 from '../assets/optimized/hero-iphone-360.webp';
+import heroIphone600 from '../assets/optimized/hero-iphone-600.webp';
+import heroIphone768 from '../assets/optimized/hero-iphone-768.webp';
+import heroTech360 from '../assets/optimized/hero-tech-360.webp';
+import heroTech600 from '../assets/optimized/hero-tech-600.webp';
+import heroTech800 from '../assets/optimized/hero-tech-800.webp';
+import heroBoard360 from '../assets/optimized/hero-board-360.webp';
+import heroBoard600 from '../assets/optimized/hero-board-600.webp';
+import heroBoard800 from '../assets/optimized/hero-board-800.webp';
+import gallery1360 from '../assets/optimized/gallery1-360.webp';
+import gallery1600 from '../assets/optimized/gallery1-600.webp';
+import gallery1800 from '../assets/optimized/gallery1-800.webp';
+import gallery2360 from '../assets/optimized/gallery2-360.webp';
+import gallery2600 from '../assets/optimized/gallery2-600.webp';
+import gallery2800 from '../assets/optimized/gallery2-800.webp';
+import gallery3360 from '../assets/optimized/gallery3-360.webp';
+import gallery3600 from '../assets/optimized/gallery3-600.webp';
+import gallery3800 from '../assets/optimized/gallery3-800.webp';
+import gallery4360 from '../assets/optimized/gallery4-360.webp';
+import gallery4600 from '../assets/optimized/gallery4-600.webp';
+import gallery4800 from '../assets/optimized/gallery4-800.webp';
+
+export const logo = { src: logo150, srcSet: `${logo150} 150w, ${logo300} 300w, ${logo450} 450w`, width: 600, height: 229 };
+export const mark = { src: mark112, srcSet: `${mark112} 112w, ${mark224} 224w, ${mark336} 336w`, width: 400, height: 416 };
+export const heroIphone = { src: heroIphone600, srcSet: `${heroIphone360} 360w, ${heroIphone600} 600w, ${heroIphone768} 768w`, width: 768, height: 1024 };
+export const heroTech = { src: heroTech600, srcSet: `${heroTech360} 360w, ${heroTech600} 600w, ${heroTech800} 800w`, width: 800, height: 600 };
+export const heroBoard = { src: heroBoard600, srcSet: `${heroBoard360} 360w, ${heroBoard600} 600w, ${heroBoard800} 800w`, width: 800, height: 600 };
+export const gallery1 = { src: gallery1600, srcSet: `${gallery1360} 360w, ${gallery1600} 600w, ${gallery1800} 800w`, width: 800, height: 800 };
+export const gallery2 = { src: gallery2600, srcSet: `${gallery2360} 360w, ${gallery2600} 600w, ${gallery2800} 800w`, width: 800, height: 800 };
+export const gallery3 = { src: gallery3600, srcSet: `${gallery3360} 360w, ${gallery3600} 600w, ${gallery3800} 800w`, width: 800, height: 800 };
+export const gallery4 = { src: gallery4600, srcSet: `${gallery4360} 360w, ${gallery4600} 600w, ${gallery4800} 800w`, width: 800, height: 800 };

@@ -1,12 +1,13 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
+import useElementActivity from '../hooks/useElementActivity';
 import { useNavigate } from 'react-router-dom';
 import { ABOUT_VALUES, ABOUT_MILESTONES } from '../data/siteData';
 import ScrollReveal from '../components/ui/ScrollReveal';
 import { CtaBanner } from '../components/sections/Sections';
 import DeviceScene from '../components/3d/DeviceScene';
 import Icon from '../components/ui/Icon';
-import workshopImg from '../assets/hero-tech.jpg';
+import { heroTech } from '../data/imageAssets';
 import styles from './About.module.css';
 
 const coreNodes = [
@@ -18,12 +19,16 @@ const coreNodes = [
 
 function RepairCore3D() {
   const stageRef = useRef(null);
+  const shellRef = useRef(null);
   const pointerRafRef = useRef(0);
   const reduceMotion = useReducedMotion();
+  const isActive = useElementActivity(shellRef);
+  const float = isActive && !reduceMotion;
+  useEffect(() => () => { if (pointerRafRef.current) cancelAnimationFrame(pointerRafRef.current); }, []);
 
   const handlePointerMove = (event) => {
     const stage = stageRef.current;
-    if (!stage || reduceMotion || window.matchMedia('(pointer: coarse)').matches) return;
+    if (!stage || reduceMotion || event.pointerType !== 'mouse' || document.documentElement.hasAttribute('data-ihub-scrolling')) return;
     const clientX = event.clientX;
     const clientY = event.clientY;
     if (pointerRafRef.current) cancelAnimationFrame(pointerRafRef.current);
@@ -50,6 +55,8 @@ function RepairCore3D() {
 
   return (
     <motion.div
+      ref={shellRef}
+      data-animation-active={isActive}
       className={styles.coreShell}
       initial={reduceMotion ? false : { opacity: 0, scale: .975, x: 18 }}
       animate={{ opacity: 1, scale: 1, x: 0 }}
@@ -79,13 +86,13 @@ function RepairCore3D() {
         <div className={styles.coreDeviceAnchor}>
           <motion.div
             className={styles.coreDevice}
-            animate={reduceMotion ? undefined : { y: [-5, 5], rotateZ: [-.8, .8] }}
-            transition={reduceMotion ? undefined : { duration: 7, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
+            animate={float ? { y: [-5, 5], rotateZ: [-.8, .8] } : { y: 0, rotateZ: 0 }}
+            transition={float ? { duration: 7, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' } : { duration: 0 }}
           >
           <div className={styles.deviceFrame}>
             <div className={styles.deviceSpeaker} />
             <div className={styles.deviceScreen}>
-              <img src={workshopImg} alt="iHub professional repair workshop" width="800" height="600" loading="lazy" decoding="async" />
+              <img src={heroTech.src} srcSet={heroTech.srcSet} sizes="(max-width: 820px) 90vw, 50vw" alt="iHub professional repair workshop" width="800" height="600" loading="lazy" decoding="async" />
               <div className={styles.deviceShade} />
               <div className={styles.deviceSweep} aria-hidden="true" />
               <div className={styles.deviceCopy}>
@@ -106,13 +113,13 @@ function RepairCore3D() {
             <motion.article
               key={title}
               className={`${styles.coreNode} ${styles[`node${index + 1}`]}`}
-              animate={reduceMotion ? undefined : { y: index % 2 === 0 ? [-3, 3] : [3, -3] }}
-              transition={reduceMotion ? undefined : {
+              animate={float ? { y: index % 2 === 0 ? [-3, 3] : [3, -3] } : { y: 0 }}
+              transition={float ? {
                 duration: 5.6 + index * .4,
                 repeat: Infinity,
                 repeatType: 'mirror',
                 ease: 'easeInOut',
-              }}
+              } : { duration: 0 }}
             >
               <div className={styles.nodeIcon}><Icon name={icon} size={17} /></div>
               <div className={styles.nodeCopy}>

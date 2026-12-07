@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { flushSync } from 'react-dom';
 import Icon from '../components/ui/Icon';
 import ScrollReveal from '../components/ui/ScrollReveal';
+import useElementActivity from '../hooks/useElementActivity';
 import LocationPicker from '../components/ui/LocationPicker';
 import SuccessModal from '../components/ui/SuccessModal';
 import { createSellRequest, makeReference } from '../services/backend';
@@ -42,8 +43,13 @@ function initialForm() {
 
 function HeroVisual() {
   const reduceMotion = useReducedMotion();
+  const visualRef = useRef(null);
+  const isActive = useElementActivity(visualRef);
+  const float = isActive && !reduceMotion;
   return (
     <motion.div
+      ref={visualRef}
+      data-animation-active={isActive}
       className={styles.heroVisual}
       initial={reduceMotion ? false : { opacity: 0, x: 22, scale: .975 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
@@ -52,8 +58,8 @@ function HeroVisual() {
       <div className={styles.heroVisualGlow} aria-hidden="true" />
       <motion.div
         className={styles.handoverImageCard}
-        animate={reduceMotion ? undefined : { y: [-4, 4], rotateX: [.55, -.55], rotateY: [-.7, .7] }}
-        transition={reduceMotion ? undefined : { duration: 8, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }}
+        animate={float ? { y: [-4, 4], rotateX: [.55, -.55], rotateY: [-.7, .7] } : { y: 0, rotateX: 0, rotateY: 0 }}
+        transition={float ? { duration: 8, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' } : { duration: 0 }}
       >
         <img
           src={sellPhoneHandover}

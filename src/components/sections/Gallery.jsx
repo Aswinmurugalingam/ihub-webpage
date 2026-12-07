@@ -3,16 +3,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 import ScrollReveal from '../ui/ScrollReveal';
 import Icon from '../ui/Icon';
 import { GALLERY_ITEMS } from '../../data/siteData';
-import g1 from '../../assets/gallery1.jpg';
-import g2 from '../../assets/gallery2.jpg';
-import g3 from '../../assets/gallery3.jpg';
-import g4 from '../../assets/gallery4.jpg';
-import iphone from '../../assets/hero-iphone.jpg';
-import tech from '../../assets/hero-tech.jpg';
-import board from '../../assets/hero-board.jpg';
+import { gallery1, gallery2, gallery3, gallery4, heroIphone, heroTech, heroBoard } from '../../data/imageAssets';
 import styles from './Gallery.module.css';
 
-const IMGS = [g1, g2, tech, g3, board, g4, iphone];
+const IMGS = [gallery1, gallery2, heroTech, gallery3, heroBoard, gallery4, heroIphone];
 
 export default function Gallery() {
   const outerRef = useRef(null);
@@ -42,6 +36,9 @@ export default function Gallery() {
   };
 
   const handlePointerDown = (event) => {
+    // Touch and pen use the browser's native inertial scrolling. Only a
+    // primary mouse drag needs synthetic scrolling and pointer capture.
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
     const el = outerRef.current;
     if (!el) return;
     dragState.current = {
@@ -72,7 +69,7 @@ export default function Gallery() {
   };
 
   const handleClick = (event) => {
-    if (dragState.current.didDrag) {
+    if (dragState.current.didDrag && event.nativeEvent?.pointerType !== 'touch' && event.nativeEvent?.pointerType !== 'pen') {
       event.preventDefault();
       event.stopPropagation();
       dragState.current.didDrag = false;
@@ -111,6 +108,7 @@ export default function Gallery() {
           <div className={styles.strip}>
             {GALLERY_ITEMS.map((g, i) => {
               const yVal = parseInt(g.y, 10) || 0;
+              const image = IMGS[i % IMGS.length];
               return (
                 <motion.article
                   key={g.label}
@@ -130,7 +128,7 @@ export default function Gallery() {
                     transition: { duration: .22 },
                   }}
                 >
-                  <img src={IMGS[i % IMGS.length]} alt={g.label} loading="lazy" decoding="async" draggable="false" />
+                  <img src={image.src} srcSet={image.srcSet} sizes="(max-width:700px) 380px, (max-width:900px) 390px, 425px" width={image.width} height={image.height} alt={g.label} loading="lazy" decoding="async" draggable="false" />
                   <div className={styles.frameGradient} />
                   <div className={styles.frameLabel}>{g.label}</div>
                 </motion.article>

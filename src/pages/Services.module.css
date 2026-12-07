@@ -295,3 +295,14 @@
   .pod0{left:2%;top:10%}.pod1{right:2%;top:9%}.pod2{right:2%;bottom:11%}.pod3{left:2%;top:62%}
 }
 @media(prefers-reduced-motion:reduce){.labRingA,.labRingB,.scanLine,.phoneDisplay::before{animation:none}}
+
+/* Stop invisible rings and scan effects, while keeping their static appearance. */
+.labStage[data-animation-active="false"] .labRingA,
+.labStage[data-animation-active="false"] .labRingB,
+.labStage[data-animation-active="false"] .scanLine,
+.labStage[data-animation-active="false"] .phoneDisplay::before,
+:global(html[data-ihub-scrolling]) .labRingA,
+:global(html[data-ihub-scrolling]) .labRingB,
+:global(html[data-ihub-scrolling]) .scanLine,
+:global(html[data-ihub-scrolling]) .phoneDisplay::before { animation-play-state: paused; }
+.labCore, .servicePod { -webkit-backdrop-filter: none; backdrop-filter: none; }
