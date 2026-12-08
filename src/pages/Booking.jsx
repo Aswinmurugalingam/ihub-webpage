@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
-import { m as motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { m as motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
 import Icon from '../components/ui/Icon';
 import DeviceScene from '../components/3d/DeviceScene';
@@ -19,12 +20,65 @@ function slotPast(date,slot){if(!date)return false;const now=new Date();const to
 const digits=v=>v.replace(/\D/g,'');
 const emailValid=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v||'').trim());
 
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const initialSubmitProgress = () => ({ percent: 0, message: 'Preparing your request…', phaseLabel: 'Preparing' });
+
+// Match the Sell Phone secure-submission animation, but keep it in the booking
+// page's own chunk. A portal avoids the animated route's stacking context.
+function BookingSubmissionOverlay({ open, progress }) {
+  const overlayRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+  useLayoutEffect(() => {
+    if (!open) return undefined;
+    const previousFocus = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    const root = document.getElementById('root');
+    const previousInert = root?.inert;
+    document.body.style.overflow = 'hidden';
+    if (root) root.inert = true;
+    overlayRef.current?.focus({ preventScroll: true });
+    return () => {
+      if (root) root.inert = previousInert;
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected && !previousFocus.disabled) previousFocus.focus({ preventScroll: true });
+    };
+  }, [open]);
+
+  if (typeof document === 'undefined') return null;
+  const percent = Math.max(0, Math.min(100, progress.percent));
+  return createPortal(
+    <AnimatePresence>
+      {open && <motion.div ref={overlayRef} tabIndex={-1} className={styles.submitOverlay}
+        initial={{ opacity: reduceMotion ? 1 : 0 }} animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : .18 }}
+        role="dialog" aria-modal="true" aria-labelledby="booking-submit-title"
+        onKeyDown={event => { if (event.key === 'Tab') event.preventDefault(); }}>
+        <motion.div className={styles.submitOverlayCard}
+          initial={reduceMotion ? false : { scale: .96, y: 18 }} animate={{ scale: 1, y: 0 }}>
+          <div className={styles.submitSpinner} aria-hidden="true"><span/></div>
+          <span className={styles.submitEyebrow}>SECURE SUBMISSION</span>
+          <h3 id="booking-submit-title">Submitting your request…</h3>
+          <p role="status">{progress.message}</p>
+          <div className={styles.submitProgressTrack} role="progressbar" aria-label="Booking submission progress"
+            aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+            <motion.div animate={{ width: `${Math.max(6, percent)}%` }} transition={{ duration: reduceMotion ? 0 : .35 }}/>
+          </div>
+          <div className={styles.submitProgressMeta} aria-hidden="true"><span>{progress.phaseLabel}</span><strong>{Math.round(percent)}%</strong></div>
+        </motion.div>
+      </motion.div>}
+    </AnimatePresence>, document.body
+  );
+}
+
 export default function Booking({ embedded=false, defaultMethod='' }){
   const [params]=useSearchParams(); const days=useMemo(getNext7Days,[]);
   const initialMethod=defaultMethod || (params.get('method')==='pickup'?'pickup':'');
   const [step,setStep]=useState(initialMethod?2:1); const [method,setMethod]=useState(initialMethod); const [device,setDevice]=useState(''); const [service,setService]=useState(''); const [selectedDay,setSelectedDay]=useState(null); const [selectedSlot,setSelectedSlot]=useState('');
   const [form,setForm]=useState(emptyBookingForm);
   const [unavailable,setUnavailable]=useState([]); const [availability,setAvailability]=useState('idle'); const [submitStatus,setSubmitStatus]=useState('idle'); const [error,setError]=useState(''); const [booking,setBooking]=useState(null);
+
+  const [submitProgress,setSubmitProgress]=useState(initialSubmitProgress);
+  const submitLock=useRef(false);
 
   useEffect(()=>{if(!selectedDay)return;let live=true;setAvailability('loading');getUnavailableSlots(selectedDay.value,method||'store').then(v=>{if(live){setUnavailable(v);setAvailability('ready')}}).catch(()=>{if(live){setUnavailable([]);setAvailability('error')}});return()=>{live=false}},[selectedDay,method]);
   useEffect(()=>{if(selectedSlot&&(unavailable.includes(selectedSlot)||slotPast(selectedDay?.value,selectedSlot)))setSelectedSlot('')},[unavailable,selectedDay,selectedSlot]);
@@ -44,10 +98,32 @@ export default function Booking({ embedded=false, defaultMethod='' }){
   const selectMethod=m=>{setMethod(m)};
   const update=(k,v)=>setForm(f=>({...f,[k]:v}));
 
-  const submit=async()=>{setSubmitStatus('sending');setError('');try{const result=await createBooking({repair_method:method,device_type:device,device_model:form.model,service,appointment_date:selectedDay.value,appointment_time:selectedSlot,customer_name:form.name,phone:form.phone,email:form.email.trim(),address:pickup?form.address:null,area:pickup?form.area:null,landmark:pickup?form.landmark:null,pincode:pickup?form.pincode:null,map_link:pickup?form.mapLink:null,notes:form.notes||null});setBooking(result);setSubmitStatus('success')}catch(e){setSubmitStatus('error');setError(String(e?.message||'Booking could not be completed. If this slot was just taken, choose another time.'))}};
-  const resetBooking=()=>{setStep(initialMethod?2:1);setMethod(initialMethod);setDevice('');setService('');setSelectedDay(null);setSelectedSlot('');setForm(emptyBookingForm());setUnavailable([]);setAvailability('idle');setSubmitStatus('idle');setError('');setBooking(null);window.setTimeout(()=>{if(embedded)document.getElementById('book-repair')?.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});},40);};
+  const submit=async()=>{
+    if(submitLock.current || step!==6 || !selectedDay || !selectedSlot) return;
+    submitLock.current=true;
+    setSubmitStatus('sending');
+    setError('');
+    setSubmitProgress({percent:8,message:'Checking your details…',phaseLabel:'Validating'});
+    try {
+      // Match Sell Phone: keep the loader visible for fast requests, and show
+      // 100% only after the existing booking/notification flow has returned.
+      const minimumDelay=wait(1300);
+      const result=await createBooking({repair_method:method,device_type:device,device_model:form.model,service,appointment_date:selectedDay.value,appointment_time:selectedSlot,customer_name:form.name,phone:form.phone,email:form.email.trim(),address:pickup?form.address:null,area:pickup?form.area:null,landmark:pickup?form.landmark:null,pincode:pickup?form.pincode:null,map_link:pickup?form.mapLink:null,notes:form.notes||null},setSubmitProgress);
+      await minimumDelay;
+      setSubmitProgress({percent:100,message:'Your request has been saved successfully.',phaseLabel:'Complete'});
+      setBooking(result);
+      await wait(350);
+      setSubmitStatus('success');
+    } catch(e) {
+      submitLock.current=false;
+      setSubmitStatus('error');
+      setError(String(e?.message||'Booking could not be completed. If this slot was just taken, choose another time.'));
+    }
+  };
+  const resetBooking=()=>{submitLock.current=false;setSubmitProgress(initialSubmitProgress());setStep(initialMethod?2:1);setMethod(initialMethod);setDevice('');setService('');setSelectedDay(null);setSelectedSlot('');setForm(emptyBookingForm());setUnavailable([]);setAvailability('idle');setSubmitStatus('idle');setError('');setBooking(null);window.setTimeout(()=>{if(embedded)document.getElementById('book-repair')?.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo({top:0,behavior:'smooth'});},40);};
 
   return <>
+    <BookingSubmissionOverlay open={submitStatus==='sending'} progress={submitProgress}/>
     <SuccessModal open={submitStatus==='success'&&!!booking} eyebrow={pickup?'Pickup request received':'Repair booking received'} title={pickup?'Free pickup request sent':'Repair booking sent'} message={pickup?'Your pickup request has been received. Our iHub team will call or WhatsApp you to confirm pickup coverage, collection timing and repair handover.':'Your repair booking has been received. Our iHub team will contact you if any timing confirmation is needed.'} reference={booking?.tracking_id} referenceLabel="Booking Reference" onOk={resetBooking}/>
     {!embedded&&<section className={styles.hero}><div className="container"><div className={styles.heroGrid}><motion.div initial={{opacity:0,y:22}} animate={{opacity:1,y:0}}><span className="tag">Book repair</span><h1>Choose store visit or <span className="brand-text">free pickup & delivery.</span></h1><p>A single booking flow for device, repair, real slot availability, customer details and doorstep pickup address.</p></motion.div><DeviceScene compact highlight={service.includes('Battery')?'battery':service.includes('Screen')?'screen':service.includes('Camera')?'camera':service.includes('Charging')?'port':service.includes('Motherboard')?'board':''}/></div></div></section>}
     <section id={embedded?'book-repair':undefined} className={`${styles.bookingSec} ${embedded?styles.embeddedSec:''}`}><div className="container"><div className={styles.wrapper}>
@@ -60,7 +136,7 @@ export default function Booking({ embedded=false, defaultMethod='' }){
         {step===5&&<><div className={styles.cardHeader}><h2>{pickup?'Pickup & customer details':'Customer details'}</h2><p>We use these details to identify the booking and coordinate the repair.</p></div><div className={styles.formGrid}><Field label="Full Name *" value={form.name} onChange={v=>update('name',v)} placeholder="Your name"/><Field label="Phone / WhatsApp *" value={form.phone} onChange={v=>update('phone',v)} placeholder="+91 9XXXXXXXXX" type="tel"/><Field label="Email *" value={form.email} onChange={v=>update('email',v)} placeholder="you@example.com" type="email"/><Field label="Exact Device Model *" value={form.model} onChange={v=>update('model',v)} placeholder="e.g. iPhone 14 Pro"/>{pickup&&<><Field label="House / Building & Street *" value={form.address} onChange={v=>update('address',v)} placeholder="Pickup address" wide/><Field label="Area *" value={form.area} onChange={v=>update('area',v)} placeholder="Area / locality"/><Field label="Pincode *" value={form.pincode} onChange={v=>update('pincode',v)} placeholder="629..." inputMode="numeric"/><Field label="Landmark" value={form.landmark} onChange={v=>update('landmark',v)} placeholder="Nearby landmark"/><LocationPicker value={form.mapLink} onChange={v=>update('mapLink',v)} label="Pickup location *"/></>}<label className={`${styles.field} ${styles.wide}`}><span>Issue / Notes</span><textarea value={form.notes} onChange={e=>update('notes',e.target.value)} placeholder="Tell us more about the issue, device condition or pickup instructions" rows="4"/></label></div>{form.phone&&!phoneOk&&<p className={styles.validation}>Enter a valid mobile number with 10 to 15 digits.</p>}{form.email&&!emailOk&&<p className={styles.validation}>Enter a valid email address. A confirmation email will be sent here.</p>}{pickup&&form.pincode&&!pincodeOk&&<p className={styles.validation}>Enter a valid 5 to 8 digit pincode.</p>}{pickup&&!form.mapLink&&<p className={styles.validation}>Choose the pickup location on the map before continuing.</p>}</>}
         {step===6&&<><div className={styles.cardHeader}><h2>Confirm your request</h2><p>Review the details before submitting.</p></div><div className={styles.summary}><Summary label="Method" value={pickup?'Free Pickup & Delivery':'Visit iHub Store'}/><Summary label="Device" value={`${device} · ${form.model}`}/><Summary label="Repair" value={service}/><Summary label={pickup?'Pickup':'Appointment'} value={`${selectedDay?.full} · ${selectedSlot}`}/><Summary label="Customer" value={`${form.name} · ${form.phone}`}/><Summary label="Email" value={form.email}/>{pickup&&<Summary label="Address" value={`${form.address}, ${form.area}${form.landmark?`, ${form.landmark}`:''} · ${form.pincode}`}/>} {pickup&&<Summary label="Map location" value={form.mapLink}/>}<Summary label="Notes" value={form.notes||'—'}/></div><div className={styles.policyNote}><Icon name="shield" size={18}/><span>By submitting, you are requesting an appointment/pickup. Final repair price, parts option and repair-specific warranty are confirmed after diagnosis. <Link to="/repair-policy">Read repair policy</Link>.</span></div></>}
         {error&&<p className={styles.error}>{error}</p>}
-        <div className={styles.navRow}>{step>1&&<button className="btn-secondary" onClick={back}>Back</button>}<div style={{flex:1}}/>{step<6?<button className="btn-primary brand-grad" onClick={next} disabled={!canProceed()}>Continue →</button>:<button className="btn-primary brand-grad" onClick={submit} disabled={submitStatus==='sending'}>{submitStatus==='sending'?'Submitting…':pickup?'Request Free Pickup':'Confirm Booking'}</button>}</div>
+        <div className={styles.navRow}>{step>1&&<button type="button" className="btn-secondary" onClick={back} disabled={submitStatus==='sending'||submitStatus==='success'}>Back</button>}<div className={styles.navSpacer} aria-hidden="true"/>{step<6?<button type="button" className="btn-primary brand-grad" onClick={next} disabled={!canProceed()}>Continue →</button>:<button type="button" className="btn-primary brand-grad" onClick={submit} disabled={submitStatus==='sending'||submitStatus==='success'}>{submitStatus==='sending'?'Submitting…':pickup?'Request Free Pickup':'Confirm Booking'}</button>}</div>
       </motion.div></AnimatePresence></div>
     </div></div></section>
   </>;

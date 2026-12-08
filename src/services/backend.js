@@ -102,18 +102,22 @@ export async function getUnavailableSlots(date, method = 'store') {
   return localRead('ihub_bookings').filter(r => r.appointment_date === date && r.repair_method === method && r.status !== 'cancelled').map(r => r.appointment_time);
 }
 
-export async function createBooking(payload) {
+export async function createBooking(payload, onProgress = () => {}) {
   const trackingId = payload.tracking_id || makeReference(payload.repair_method === 'pickup' ? 'IH-PU' : 'IH-BK');
   const row = { ...payload, tracking_id: trackingId, status: 'requested', created_at: new Date().toISOString() };
+  onProgress({ percent: 22, phaseLabel: 'Saving request', message: 'Saving your booking and contact details…' });
   if (backendReady) {
     const res = await fetchWithTimeout(`${SUPABASE_URL}/rest/v1/ihub_bookings`, {
       method: 'POST', headers: headers('return=minimal'), body: JSON.stringify(row),
     });
     if (!res.ok) throw new Error(await res.text() || 'Booking failed');
+    onProgress({ percent: 82, phaseLabel: 'Notifying iHub', message: 'Sending your request to the iHub team…' });
     const admin_email_sent = await notifyAdmin('booking', trackingId);
+    onProgress({ percent: 96, phaseLabel: 'Finalising', message: 'Finalising your booking…' });
     return { ...row, admin_email_sent };
   }
   const items = localRead('ihub_bookings'); items.push(row); localWrite('ihub_bookings', items);
+  onProgress({ percent: 96, phaseLabel: 'Finalising', message: 'Finalising your booking…' });
   return row;
 }
 
